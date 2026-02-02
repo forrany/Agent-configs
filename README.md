@@ -8,7 +8,7 @@ CLI tool to install curated Claude Code and Cursor configurations.
 
 - **交互式菜单** - 上下选择、Enter 进入/安装、Esc 返回
 - **双平台支持** - Claude Code + Cursor（默认 Cursor）
-- **完整配置** - Commands + Skills + Rules + Agents + Hooks + Bundles
+- **完整配置** - Commands + Skills + Rules + Agents + Bundles（Hooks 通过 Bundles 提供）
 - **Bundle 优先** - 相关配置打包，一键安装
 
 ## 快速开始
@@ -41,11 +41,10 @@ agent-configs - Claude Code & Cursor 配置共享工具
 
 ? 选择类别
 ❯ Commands (10) ★2 (claude/cursor)
-  Skills (7) (claude/cursor)
+  Skills (8) (claude/cursor)
   Rules (8) ★1 (cursor)
   Agents (6) ★2 (claude/cursor)
-  Hooks (1) (claude/cursor)
-  Bundles (5) ★3
+  Bundles (6) ★4
   ──────────────
   退出
 ```
@@ -71,10 +70,11 @@ agent-configs - Claude Code & Cursor 配置共享工具
 | update-docs | 同步文档 |
 | update-codemaps | 更新架构文档 |
 
-### Skills（7 个）
+### Skills（8 个）
 
 | Skill | 说明 |
 |-------|------|
+| ai-config-architect | AI 配置架构师 - 生成 rules/skills/commands/hooks/agents 配置，支持 Claude/Cursor 双平台 |
 | tdd-workflow | TDD 完整工作流和最佳实践 |
 | security-review | 安全审查检查清单 |
 | coding-standards | 编码规范和风格指南 |
@@ -94,7 +94,7 @@ agent-configs - Claude Code & Cursor 配置共享工具
 | agents | 子代理使用规范 |
 | patterns | API 响应格式规范 |
 | performance | 模型选择和上下文管理 |
-| hooks | Hook 使用文档 |
+| hooks-guide | Hook 使用文档 |
 
 ### Agents（6 个）
 
@@ -107,15 +107,17 @@ agent-configs - Claude Code & Cursor 配置共享工具
 | security-reviewer | 安全审查专家 |
 | refactor-cleaner | 重构清理专家 |
 
-### Bundles（5 个）
+### Bundles（6 个）
 
 | Bundle | 包含内容 | 说明 |
 |--------|----------|------|
 | shared-memory | commands + hooks + lib + skills + rules | 跨会话记忆管理系统 |
 | tdd-bundle | tdd + tdd-workflow + tdd-guide | TDD 完整工作流 |
-| review-bundle | code-review + security-review + code-reviewer + security-reviewer | 代码审查全套 |
+| review-bundle | code-review + security-review + code-reviewer + security-reviewer + hooks | 代码审查全套 - 包含 /code-review 命令、审查 agents、Prettier/TypeScript/console.log 检查 hooks |
 | planning-bundle | plan + planner + architect | 规划和架构设计 |
 | bk-chat-bundle | bk-chat-helper + bk-chat-x | 蓝鲸 AI Chat 开发 |
+| continuous-learning | commands + hooks + lib + skills + rules | 持续学习 - 从会话中自动提取 patterns，保存为 skills/instincts |
+| docs-bundle | commands + hooks | 文档自动化 - 包含 /update-docs、/update-codemaps 命令及文档更新提醒 hooks |
 
 ## 使用方式
 
@@ -158,6 +160,8 @@ npx agent-configs install review-bundle
 npx agent-configs install planning-bundle
 npx agent-configs install bk-chat-bundle
 npx agent-configs install shared-memory
+npx agent-configs install continuous-learning
+npx agent-configs install docs-bundle
 
 # 指定平台
 npx agent-configs install plan --agent claude

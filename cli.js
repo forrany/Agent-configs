@@ -221,8 +221,6 @@ async function customSelect({ message, choices, pageSize = 10 }) {
       }
     });
     
-    const totalLines = allItems.length + 3;
-    
     // Build complete output buffer
     const buildOutput = () => {
       const lines = [headerLine];
@@ -235,8 +233,12 @@ async function customSelect({ message, choices, pageSize = 10 }) {
     };
     
     const render = (isFirst = false) => {
-      if (!isFirst) {
-        process.stdout.write(`\x1b[${totalLines}A\x1b[J`);
+      if (isFirst) {
+        // Save cursor position before first render
+        process.stdout.write('\x1b7');
+      } else {
+        // Restore cursor position and clear from there
+        process.stdout.write('\x1b8\x1b[J');
       }
       process.stdout.write(buildOutput() + '\n');
     };
@@ -562,9 +564,9 @@ function installConfig(name, options = {}) {
   }
   
   const { category, item } = found;
-  
+
   console.log(`\n${colors.bold}Installing ${colors.green}${item.name}${colors.reset}${colors.bold}...${colors.reset}\n`);
-  
+
   // Handle bundles
   if (category.id === 'bundles') {
     if (item.hasFiles) {
@@ -577,8 +579,8 @@ function installConfig(name, options = {}) {
     return;
   }
   
-  // Handle hooks (special case)
-  if (category.id === 'hooks') {
+  // Handle hooks (special case) - check by isSpecial flag or category id
+  if (category.id === 'hooks' || category.isSpecial) {
     installHooks(item, platforms, scope, dryRun);
     return;
   }

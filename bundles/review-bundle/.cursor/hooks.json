@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "matcher": "Shell",
+        "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{try{const i=JSON.parse(d);const cmd=i.tool_input?.command||'';if(/git push/.test(cmd)){console.error('[Hook] Review changes before push...');console.error('[Hook] Consider running /code-review first');}}catch(e){}})\"",
+        "description": "Reminder before git push to review changes"
+      }
+    ],
+    "stop": [
+      {
+        "command": "node -e \"const{execSync}=require('child_process');try{const r=execSync('git diff --name-only HEAD 2>/dev/null',{encoding:'utf8'});const files=r.split('\\n').filter(f=>/\\.(ts|tsx|js|jsx)$/.test(f));let found=[];for(const f of files){try{const c=require('fs').readFileSync(f,'utf8');const lines=c.split('\\n');lines.forEach((l,i)=>{if(/console\\.log/.test(l))found.push(f+':'+(i+1));});}catch(e){}}if(found.length){const msg=found.slice(0,3).join(', ')+(found.length>3?' (+'+(found.length-3)+' more)':'');console.log(JSON.stringify({followup_message:'[代码检查] 发现 console.log: '+msg+'。请在提交前移除，或忽略此消息。'}));}else{console.log('{}');}}catch(e){console.log('{}');}\"",
+        "loop_limit": 1,
+        "description": "Check for console.log in modified files after each response"
+      }
+    ]
+  }
+}

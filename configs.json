@@ -62,7 +62,7 @@
         { "name": "agents", "description": "子代理使用规范", "path": "rules/agents.md" },
         { "name": "patterns", "description": "API 响应格式规范", "path": "rules/patterns.md" },
         { "name": "performance", "description": "模型选择和上下文管理", "path": "rules/performance.md" },
-        { "name": "hooks", "description": "Hook 使用文档", "path": "rules/hooks.md" }
+        { "name": "hooks-guide", "description": "Hook 使用文档", "path": "rules/hooks.md" }
       ]
     },
     {
@@ -81,23 +81,6 @@
         { "name": "architect", "description": "系统架构专家", "path": "agents/architect.md" },
         { "name": "security-reviewer", "description": "安全审查专家", "path": "agents/security-reviewer.md" },
         { "name": "refactor-cleaner", "description": "重构清理专家", "path": "agents/refactor-cleaner.md" }
-      ]
-    },
-    {
-      "id": "hooks",
-      "name": "Hooks",
-      "description": "自动化钩子配置",
-      "platforms": ["claude", "cursor"],
-      "isSpecial": true,
-      "items": [
-        {
-          "name": "hooks",
-          "description": "完整 hooks 配置（PreToolUse, PostToolUse, Stop）",
-          "files": {
-            "claude": [{ "source": "hooks/hooks.json", "target": ".claude/settings.json", "merge": true }],
-            "cursor": [{ "source": "hooks/hooks.json", "target": ".cursor/hooks.json", "merge": true }]
-          }
-        }
       ]
     },
     {
@@ -121,8 +104,8 @@
         },
         {
           "name": "review-bundle",
-          "description": "代码审查全套",
-          "includes": ["commands/code-review", "skills/security-review", "agents/code-reviewer", "agents/security-reviewer"],
+          "description": "代码审查全套 - 包含 /code-review 命令、审查 agents、Prettier/TypeScript/console.log 检查 hooks",
+          "hasFiles": true,
           "path": "bundles/review-bundle/",
           "featured": true
         },
@@ -145,6 +128,13 @@
           "description": "持续学习 - 从会话中自动提取 patterns，保存为 skills/instincts",
           "hasFiles": true,
           "path": "bundles/continuous-learning/",
+          "featured": true
+        },
+        {
+          "name": "docs-bundle",
+          "description": "文档自动化 - 包含 /update-docs、/update-codemaps 命令及文档更新提醒 hooks",
+          "hasFiles": true,
+          "path": "bundles/docs-bundle/",
           "featured": true
         }
       ]

@@ -35,8 +35,9 @@ No build step or tests exist in this project.
 | Skills | `skills/*/` | Directory-based workflows with references |
 | Rules | `rules/*.md` | Cursor-only coding standards |
 | Agents | `agents/*.md` | Specialized AI role definitions |
-| Hooks | `hooks/hooks.json` | Automation triggers (merged into settings) |
-| Bundles | `bundles/*/` | Grouped configurations |
+| Bundles | `bundles/*/` | Grouped configurations (may include hooks) |
+
+**Note**: Hooks are provided through bundles (e.g., `review-bundle`, `docs-bundle`) rather than as a standalone category. They are merged into existing JSON files (`settings.json` for Claude Code, `hooks.json` for Cursor) rather than overwritten.
 
 ### Bundle Types
 
@@ -49,7 +50,7 @@ The CLI maps categories to platform-specific paths:
 - Claude Code: `~/.claude/` (global) or `.claude/` (project)
 - Cursor: `~/.cursor/` (global) or `.cursor/` (project)
 
-Rules are Cursor-only. Hooks are merged into existing JSON files rather than overwritten.
+Rules are Cursor-only. Hooks are provided through bundles and merged into existing JSON files (`settings.json` for Claude Code, `hooks.json` for Cursor) rather than overwritten.
 
 ## Adding New Configurations
 

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "tool == \"Write\" && tool_input.file_path matches \"\\\\.(md|txt)$\" && !(tool_input.file_path matches \"README\\\\.md|CLAUDE\\\\.md|AGENTS\\\\.md|CONTRIBUTING\\\\.md|CHANGELOG\\\\.md\")",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('fs');let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{const i=JSON.parse(d);const p=i.tool_input?.file_path||'';if(/\\.(md|txt)$/.test(p)&&!/(README|CLAUDE|AGENTS|CONTRIBUTING|CHANGELOG)\\.md$/.test(p)&&!/codemaps\\//.test(p)&&!/docs\\//.test(p)){console.error('[Hook] BLOCKED: Unnecessary documentation file creation');console.error('[Hook] File: '+p);console.error('[Hook] Use README.md or docs/ directory instead');process.exit(1)}console.log(d)})\""
+          }
+        ],
+        "description": "Block creation of random .md files - keeps docs consolidated"
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const{execSync}=require('child_process');const fs=require('fs');try{const diff=execSync('git diff --name-only HEAD 2>/dev/null',{encoding:'utf8'});const staged=execSync('git diff --name-only --cached 2>/dev/null',{encoding:'utf8'});const all=[...diff.split('\\n'),...staged.split('\\n')].filter(Boolean);const code=all.filter(f=>/\\.(js|ts|tsx|jsx|json)$/.test(f)&&!/package-lock|pnpm-lock/.test(f));const docs=all.filter(f=>/README\\.md|CLAUDE\\.md|CHANGELOG/.test(f));if(code.length>0&&docs.length===0){console.log(JSON.stringify({reminder:'📝 Code changed but docs not updated. Modified: '+code.slice(0,3).join(', ')+(code.length>3?' (+'+(code.length-3)+' more)':'')+'. Consider: /update-docs'}));}}catch(e){}\""
+          }
+        ],
+        "description": "Remind to update docs when code changes but README unchanged"
+      }
+    ]
+  }
+}

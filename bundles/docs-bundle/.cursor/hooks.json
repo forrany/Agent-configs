@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "matcher": "Write",
+        "command": "node -e \"const fs=require('fs');let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{const i=JSON.parse(d);const p=i.tool_input?.file_path||'';if(/\\.(md|txt)$/.test(p)&&!/(README|CLAUDE|AGENTS|CONTRIBUTING|CHANGELOG)\\.md$/.test(p)&&!/codemaps\\//.test(p)&&!/docs\\//.test(p)){console.error('[Hook] BLOCKED: Unnecessary documentation file creation');console.error('[Hook] File: '+p);console.error('[Hook] Use README.md or docs/ directory instead');process.exit(2)}})\"",
+        "description": "Block creation of random .md files - keeps docs consolidated"
+      }
+    ],
+    "stop": [
+      {
+        "command": "node -e \"const{execSync}=require('child_process');try{const diff=execSync('git diff --name-only HEAD 2>/dev/null',{encoding:'utf8'});const staged=execSync('git diff --name-only --cached 2>/dev/null',{encoding:'utf8'});const all=[...diff.split('\\n'),...staged.split('\\n')].filter(Boolean);const code=all.filter(f=>/\\.(js|ts|tsx|jsx|json)$/.test(f)&&!/package-lock|pnpm-lock/.test(f));const docs=all.filter(f=>/README\\.md|CLAUDE\\.md|CHANGELOG/.test(f));if(code.length>0&&docs.length===0){const files=code.slice(0,3).join(', ')+(code.length>3?' (+'+(code.length-3)+' more)':'');console.log(JSON.stringify({followup_message:'[文档提醒] 代码已修改但文档未更新。修改的文件: '+files+'。如需更新文档请使用 /update-docs，否则请忽略此消息。'}));}else{console.log('{}');}}catch(e){console.log('{}');}\"",
+        "loop_limit": 1,
+        "description": "Remind to update docs when code changes but README unchanged"
+      }
+    ]
+  }
+}
