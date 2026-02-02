@@ -1,0 +1,10 @@
+{
+  "name": "bk-chat-bundle",
+  "description": "蓝鲸 AI Chat 开发 - chat-helper SDK 和 chat-x UI 组件库",
+  "version": "1.0.0",
+  "tags": ["blueking"],
+  "includes": [
+    { "type": "skill", "name": "bk-chat-helper", "path": "skills/bk-chat-helper/" },
+    { "type": "skill", "name": "bk-chat-x", "path": "skills/bk-chat-x/" }
+  ]
+}

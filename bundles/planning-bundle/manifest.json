@@ -1,0 +1,10 @@
+{
+  "name": "planning-bundle",
+  "description": "规划和架构设计 - 功能规划和系统架构的完整配置",
+  "version": "1.0.0",
+  "includes": [
+    { "type": "command", "name": "plan", "path": "commands/plan.md" },
+    { "type": "agent", "name": "planner", "path": "agents/planner.md" },
+    { "type": "agent", "name": "architect", "path": "agents/architect.md" }
+  ]
+}

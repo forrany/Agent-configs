@@ -1,0 +1,51 @@
+{
+  "name": "continuous-learning-bundle",
+  "description": "持续学习能力 - 从会话中自动提取可复用的 patterns，保存为 skills 或 instincts，支持进化为更高级结构",
+  "version": "2.0.0",
+  "includes": {
+    "claude": {
+      "commands": [
+        { "name": "learn", "path": ".claude/commands/learn.md" },
+        { "name": "instinct-status", "path": ".claude/commands/instinct-status.md" },
+        { "name": "evolve", "path": ".claude/commands/evolve.md" }
+      ],
+      "hooks": [
+        { "name": "learning-end", "type": "Stop", "path": ".claude/hooks/learning-end.js" },
+        { "name": "observe", "type": "PreToolUse|PostToolUse", "path": ".claude/hooks/observe.js" }
+      ],
+      "skills": [
+        { "name": "continuous-learning", "path": ".claude/skills/continuous-learning/" }
+      ],
+      "lib": [
+        { "name": "utils", "path": ".claude/lib/utils.js" },
+        { "name": "learning", "path": ".claude/lib/learning.js" }
+      ]
+    },
+    "cursor": {
+      "rules": [
+        { "name": "continuous-learning", "path": ".cursor/rules/continuous-learning.mdc" }
+      ],
+      "hooks": [
+        { "name": "learning-end", "path": ".cursor/hooks/learning-end.js" }
+      ],
+      "skills": [
+        { "name": "continuous-learning", "path": ".cursor/skills/continuous-learning/" }
+      ]
+    }
+  },
+  "features": {
+    "v1": {
+      "name": "Learned Skills",
+      "description": "简单版 - Stop hook 会话结束评估，直接保存为 skills",
+      "storage": "~/.claude/skills/learned/"
+    },
+    "v2": {
+      "name": "Instincts + Evolution",
+      "description": "高级版 - PreToolUse/PostToolUse hooks 实时观察，原子级 instincts，支持进化",
+      "storage": "~/.claude/homunculus/"
+    }
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "recommended_with": ["shared-memory"]
+}

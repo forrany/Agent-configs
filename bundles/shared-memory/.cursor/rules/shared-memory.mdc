@@ -1,0 +1,37 @@
+---
+description: 跨会话记忆管理 - 在会话开始时检查历史记忆
+globs: 
+alwaysApply: true
+---
+
+# 跨会话记忆管理
+
+## 会话开始时（重要）
+
+当你收到包含「会话记忆提示」的 additional_context 时，**必须在回复的最开头**输出该提示内容，格式如下：
+
+```
+📝 检测到 X 个最近的会话记忆
+   最近: .claude/memory/sessions/xxx.md
+   💡 使用 /list-sessions 查看，/load-session 加载
+```
+
+然后再回答用户的问题。
+
+如果用户的问题与之前的工作相关，主动建议加载相关记忆。
+
+## 会话结束时
+
+当检测到以下情况时，建议用户保存记忆：
+- 完成了重要的功能实现
+- 做出了关键的技术决策
+- 解决了复杂的问题
+- 对话较长且包含有价值的上下文
+
+使用 `/save-session <name>` 保存会话。
+
+## 相关命令
+
+- `/save-session <name>` - 保存当前会话
+- `/load-session [name]` - 加载历史会话
+- `/list-sessions` - 列出所有可用记忆

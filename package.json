@@ -1,0 +1,58 @@
+{
+  "name": "agent-configs",
+  "version": "1.0.0",
+  "description": "CLI tool to install curated Claude Code and Cursor configurations",
+  "main": "cli.js",
+  "bin": {
+    "agent-configs": "cli.js"
+  },
+  "engines": {
+    "node": ">=14.14.0"
+  },
+  "files": [
+    "cli.js",
+    "configs.json",
+    "README.md",
+    "commands/",
+    "skills/",
+    "rules/",
+    "agents/",
+    "hooks/",
+    "bundles/"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/forrany/Agent-configs.git"
+  },
+  "keywords": [
+    "claude-code",
+    "cursor",
+    "ai-agent",
+    "skills",
+    "commands",
+    "rules",
+    "hooks",
+    "shared-memory",
+    "tdd",
+    "code-review",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "scripts": {
+    "prepublishOnly": "node cli.js --help",
+    "publish:npm": "npm publish --registry https://registry.npmjs.org/"
+  },
+  "bugs": {
+    "url": "https://github.com/forrany/Agent-configs/issues"
+  },
+  "homepage": "https://github.com/forrany/Agent-configs#readme",
+  "packageManager": "pnpm@10.12.1+sha512.f0dda8580f0ee9481c5c79a1d927b9164f2c478e90992ad268bbb2465a736984391d6333d2c327913578b2804af33474ca554ba29c04a8b13060a717675ae3ac",
+  "dependencies": {
+    "@inquirer/prompts": "^8.2.0"
+  }
+}

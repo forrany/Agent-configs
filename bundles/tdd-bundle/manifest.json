@@ -1,0 +1,10 @@
+{
+  "name": "tdd-bundle",
+  "description": "TDD 完整工作流 - 测试驱动开发的命令、技能和代理",
+  "version": "1.0.0",
+  "includes": [
+    { "type": "command", "name": "tdd", "path": "commands/tdd.md" },
+    { "type": "skill", "name": "tdd-workflow", "path": "skills/tdd-workflow/" },
+    { "type": "agent", "name": "tdd-guide", "path": "agents/tdd-guide.md" }
+  ]
+}

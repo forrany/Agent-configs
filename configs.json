@@ -1,0 +1,158 @@
+{
+  "version": "1.0.0",
+  "defaultPlatform": "cursor",
+  "defaultScope": "project",
+  "categories": [
+    {
+      "id": "commands",
+      "name": "Commands",
+      "description": "斜杠命令，快速执行常用操作",
+      "platforms": ["claude", "cursor"],
+      "target": {
+        "claude": { "global": "~/.claude/commands/", "project": ".claude/commands/" },
+        "cursor": { "global": "~/.cursor/commands/", "project": ".cursor/commands/" }
+      },
+      "items": [
+        { "name": "plan", "description": "规划实现方案，WAIT 用户确认后执行", "path": "commands/plan.md", "featured": true },
+        { "name": "code-review", "description": "代码安全和质量审查", "path": "commands/code-review.md", "featured": true },
+        { "name": "tdd", "description": "TDD 工作流，测试先行", "path": "commands/tdd.md" },
+        { "name": "learn", "description": "提取可复用 patterns 为 skills", "path": "commands/learn.md" },
+        { "name": "refactor-clean", "description": "清理死代码和冗余文件", "path": "commands/refactor-clean.md" },
+        { "name": "e2e", "description": "Playwright E2E 测试", "path": "commands/e2e.md" },
+        { "name": "build-fix", "description": "构建错误自动修复", "path": "commands/build-fix.md" },
+        { "name": "test-coverage", "description": "测试覆盖率检查", "path": "commands/test-coverage.md" },
+        { "name": "update-docs", "description": "同步文档", "path": "commands/update-docs.md" },
+        { "name": "update-codemaps", "description": "更新架构文档", "path": "commands/update-codemaps.md" }
+      ]
+    },
+    {
+      "id": "skills",
+      "name": "Skills",
+      "description": "工作流定义和领域知识",
+      "platforms": ["claude", "cursor"],
+      "target": {
+        "claude": { "global": "~/.claude/skills/", "project": ".claude/skills/" },
+        "cursor": { "global": "~/.cursor/skills/", "project": ".cursor/skills/" }
+      },
+      "items": [
+        { "name": "ai-config-architect", "description": "AI 配置架构师 - 生成 rules/skills/commands/hooks/agents 配置，支持 Claude/Cursor 双平台", "path": "skills/ai-config-architect/", "featured": true },
+        
+        { "name": "security-review", "description": "安全审查检查清单", "path": "skills/security-review/" },
+        { "name": "coding-standards", "description": "编码规范和风格指南", "path": "skills/coding-standards/" },
+        { "name": "verification-loop", "description": "验证循环模式", "path": "skills/verification-loop/" },
+        { "name": "strategic-compact", "description": "策略性上下文压缩", "path": "skills/strategic-compact/" },
+        { "name": "bk-chat-helper", "description": "蓝鲸 AI Chat SDK（业务逻辑层）", "path": "skills/bk-chat-helper/", "tags": ["blueking"] },
+        { "name": "bk-chat-x", "description": "蓝鲸 AI Chat UI 组件库", "path": "skills/bk-chat-x/", "tags": ["blueking"] },
+        { "name": "tdd-workflow", "description": "TDD 完整工作流和最佳实践", "path": "skills/tdd-workflow/" }
+      ]
+    },
+    {
+      "id": "rules",
+      "name": "Rules",
+      "description": "编码规范和最佳实践（仅 Cursor 项目级别）",
+      "platforms": ["cursor"],
+      "target": {
+        "cursor": { "project": ".cursor/rules/" }
+      },
+      "items": [
+        { "name": "security", "description": "安全检查清单", "path": "rules/security.md", "featured": true },
+        { "name": "coding-style", "description": "编码风格（不可变性、文件组织）", "path": "rules/coding-style.md" },
+        { "name": "testing", "description": "TDD、80% 覆盖率要求", "path": "rules/testing.md" },
+        { "name": "git-workflow", "description": "Git 提交规范", "path": "rules/git-workflow.md" },
+        { "name": "agents", "description": "子代理使用规范", "path": "rules/agents.md" },
+        { "name": "patterns", "description": "API 响应格式规范", "path": "rules/patterns.md" },
+        { "name": "performance", "description": "模型选择和上下文管理", "path": "rules/performance.md" },
+        { "name": "hooks", "description": "Hook 使用文档", "path": "rules/hooks.md" }
+      ]
+    },
+    {
+      "id": "agents",
+      "name": "Agents",
+      "description": "子代理定义",
+      "platforms": ["claude", "cursor"],
+      "target": {
+        "claude": { "global": "~/.claude/agents/", "project": ".claude/agents/" },
+        "cursor": { "global": "~/.cursor/agents/", "project": ".cursor/agents/" }
+      },
+      "items": [
+        { "name": "planner", "description": "功能规划专家", "path": "agents/planner.md", "featured": true },
+        { "name": "code-reviewer", "description": "代码审查专家", "path": "agents/code-reviewer.md", "featured": true },
+        { "name": "tdd-guide", "description": "TDD 指导专家", "path": "agents/tdd-guide.md" },
+        { "name": "architect", "description": "系统架构专家", "path": "agents/architect.md" },
+        { "name": "security-reviewer", "description": "安全审查专家", "path": "agents/security-reviewer.md" },
+        { "name": "refactor-cleaner", "description": "重构清理专家", "path": "agents/refactor-cleaner.md" }
+      ]
+    },
+    {
+      "id": "hooks",
+      "name": "Hooks",
+      "description": "自动化钩子配置",
+      "platforms": ["claude", "cursor"],
+      "isSpecial": true,
+      "items": [
+        {
+          "name": "hooks",
+          "description": "完整 hooks 配置（PreToolUse, PostToolUse, Stop）",
+          "files": {
+            "claude": [{ "source": "hooks/hooks.json", "target": ".claude/settings.json", "merge": true }],
+            "cursor": [{ "source": "hooks/hooks.json", "target": ".cursor/hooks.json", "merge": true }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bundles",
+      "name": "Bundles",
+      "description": "配置组合包",
+      "isBundle": true,
+      "items": [
+        {
+          "name": "shared-memory",
+          "description": "跨会话记忆管理系统",
+          "hasFiles": true,
+          "path": "bundles/shared-memory/",
+          "featured": true
+        },
+        {
+          "name": "tdd-bundle",
+          "description": "TDD 完整工作流",
+          "includes": ["commands/tdd", "skills/tdd-workflow", "agents/tdd-guide"],
+          "path": "bundles/tdd-bundle/"
+        },
+        {
+          "name": "review-bundle",
+          "description": "代码审查全套",
+          "includes": ["commands/code-review", "skills/security-review", "agents/code-reviewer", "agents/security-reviewer"],
+          "path": "bundles/review-bundle/",
+          "featured": true
+        },
+        {
+          "name": "planning-bundle",
+          "description": "规划和架构设计",
+          "includes": ["commands/plan", "agents/planner", "agents/architect"],
+          "path": "bundles/planning-bundle/",
+          "featured": true
+        },
+        {
+          "name": "bk-chat-bundle",
+          "description": "蓝鲸 AI Chat 开发",
+          "includes": ["skills/bk-chat-helper", "skills/bk-chat-x"],
+          "path": "bundles/bk-chat-bundle/",
+          "tags": ["blueking"]
+        },
+        {
+          "name": "continuous-learning",
+          "description": "持续学习 - 从会话中自动提取 patterns，保存为 skills/instincts",
+          "hasFiles": true,
+          "path": "bundles/continuous-learning/",
+          "featured": true
+        }
+      ]
+    }
+  ],
+  "presets": {
+    "minimal": ["commands/plan", "commands/code-review", "rules/security"],
+    "recommended": ["bundles/review-bundle", "bundles/planning-bundle", "rules/*"],
+    "full": ["*"]
+  }
+}

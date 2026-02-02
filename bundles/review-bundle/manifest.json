@@ -1,0 +1,11 @@
+{
+  "name": "review-bundle",
+  "description": "代码审查全套 - 代码质量和安全审查的完整配置",
+  "version": "1.0.0",
+  "includes": [
+    { "type": "command", "name": "code-review", "path": "commands/code-review.md" },
+    { "type": "skill", "name": "security-review", "path": "skills/security-review/" },
+    { "type": "agent", "name": "code-reviewer", "path": "agents/code-reviewer.md" },
+    { "type": "agent", "name": "security-reviewer", "path": "agents/security-reviewer.md" }
+  ]
+}
