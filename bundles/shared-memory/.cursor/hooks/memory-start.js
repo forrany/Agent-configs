@@ -1,42 +1,56 @@
 #!/usr/bin/env node
 /**
- * Session Memory Start Hook for Cursor
- * 
- * Checks for recent session memory files and outputs a reminder.
+ * Memory SessionStart Hook for Cursor
+ *
+ * 触发时机：新会话开始 (sessionStart)
+ * 功能：检测并提示用户有可用的历史记忆
+ *
+ * Cursor hooks 通过 stdout 输出 JSON 格式
  */
 
-const fs = require('fs');
 const path = require('path');
 
-const MEMORY_DIR = path.join(process.cwd(), '.claude', 'memory', 'sessions');
+// 使用本地 lib（相对于 .cursor 目录）
+const libPath = path.join(__dirname, '..', 'lib');
+const { checkMemoryStatus } = require(path.join(libPath, 'memory'));
+const { getWorkspaceRoot } = require(path.join(libPath, 'utils'));
 
-function findRecentSessions(dir, maxAgeDays = 7) {
-  if (!fs.existsSync(dir)) return [];
-  
-  const now = Date.now();
-  const maxAge = maxAgeDays * 24 * 60 * 60 * 1000;
-  
-  return fs.readdirSync(dir)
-    .filter(f => f.endsWith('.md'))
-    .map(f => {
-      const fullPath = path.join(dir, f);
-      const stat = fs.statSync(fullPath);
-      return { name: f, path: fullPath, mtime: stat.mtime.getTime() };
-    })
-    .filter(f => now - f.mtime < maxAge)
-    .sort((a, b) => b.mtime - a.mtime);
-}
+async function main() {
+  try {
+    const workspace = getWorkspaceRoot();
+    const status = checkMemoryStatus(workspace);
 
-function main() {
-  const sessions = findRecentSessions(MEMORY_DIR);
-  
-  if (sessions.length > 0) {
-    const latest = sessions[0];
-    console.error(`【会话记忆提示 - 请在回复开头告知用户】`);
-    console.error(`📝 检测到 ${sessions.length} 个最近的会话记忆`);
-    console.error(`   最近: ${latest.path}`);
-    console.error(`   💡 使用 /list-sessions 查看，/load-session 加载`);
+    if (!status.exists || status.count === 0) {
+      // 没有记忆 - 正常退出
+      process.exit(0);
+    }
+
+    // 发现最近的记忆 - 通过 JSON 格式注入系统提示
+    let message = `📝 检测到 ${status.count} 个最近的会话记忆`;
+
+    if (status.latest) {
+      message += `\n   最近: ${status.latest.relativePath}`;
+    }
+
+    if (status.count === 1) {
+      message += `\n   💡 使用 /load-session 加载，或直接 @ 引用`;
+    } else {
+      message += `\n   💡 使用 /list-sessions 查看，/load-session 加载`;
+    }
+
+    // Cursor hooks 通过 stdout 输出 JSON
+    // sessionStart 事件支持 systemMessage 字段
+    console.log(JSON.stringify({
+      systemMessage: message
+    }));
+
+  } catch (err) {
+    // 静默处理错误 - 记忆功能是可选的
   }
+
+  process.exit(0);
 }
 
-main();
+main().catch(() => {
+  process.exit(0);
+});

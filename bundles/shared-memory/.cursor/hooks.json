@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "node .cursor/hooks/memory-start.js",
+        "description": "Check for available session memories on session start"
+      }
+    ],
+    "stop": [
+      {
+        "command": "node .cursor/hooks/memory-end.js",
+        "loop_limit": 1,
+        "description": "Remind to save session if no memory saved today"
+      }
+    ]
+  }
+}

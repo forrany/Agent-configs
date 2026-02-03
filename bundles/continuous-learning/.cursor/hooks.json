@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [
+      {
+        "command": "node .cursor/hooks/learning-end.js",
+        "loop_limit": 1,
+        "description": "Evaluate session for learnable patterns on session end"
+      }
+    ]
+  }
+}

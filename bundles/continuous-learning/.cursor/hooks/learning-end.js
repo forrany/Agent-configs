@@ -35,8 +35,8 @@ function expandPath(p) {
 
 // 默认配置
 const MIN_SESSION_LENGTH = 10;
-const LEARNED_SKILLS_PATH = expandPath('~/.claude/skills/learned/');
-const HOMUNCULUS_PATH = expandPath('~/.claude/homunculus/');
+const LEARNED_SKILLS_PATH = expandPath('~/.cursor/skills/learned/');
+const HOMUNCULUS_PATH = expandPath('~/.cursor/homunculus/');
 
 async function main() {
   try {
